@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechPahit Store</title>
+
+
+<style>
+:root {
+    --blue: #2C2546;
+    --dark: #1B1535;
+    --red: #eb0000;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    padding-top: 125px;
+}
+
+header {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 110px;
+    padding: 15px 5%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.title {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.input-search {
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    min-width: 180px;
+    flex: 1;
+    max-width: 350px;
+}
+
+.input-submit {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--red);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #ff5555;
+}
+
+.slider {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.slider img {
+    width: 100%;
+    display: block;
+}
+
+.title-p {
+    text-align: center;
+    text-transform: uppercase;
+    margin: 35px 0 20px;
+}
+
+.populer {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.produk {
+    background: var(--blue);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform .15s ease;
+}
+
+.produk:hover {
+    transform: translateY(-4px);
+}
+
+.produk button {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    border: 0;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.produk img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.produk button:focus-visible,
+.input-submit:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* POPUP */
+dialog {
+    width: min(92%, 430px);
+    max-height: 85vh;
+    margin: auto;
+    padding: 25px;
+    border: 1px solid #514777;
+    border-radius: 14px;
+    background: var(--blue);
+    color: white;
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, .82);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.popup-header h2 {
+    font-size: 21px;
+}
+
+.close {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.daftar-harga {
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.item-harga {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.harga {
+    color: #ff5555;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pesan {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: #16a34a;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pesan img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+.tentang {
+    padding: 55px 5%;
+    text-align: center;
+}
+
+.card {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: var(--blue);
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.card h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    background: var(--blue);
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.sosmed img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    margin: 15px 8px 0;
+}
+
+#copyright {
+    padding: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .populer {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 155px;
+    }
+
+    header {
+        min-height: 140px;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    header .title {
+        width: 100%;
+        text-align: center;
+    }
+
+    .input-search {
+        min-width: 0;
+        width: 65%;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .populer {
+        width: 94%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .produk button {
+        font-size: 14px;
+        padding: 9px;
+    }
+
+    .slider {
+        width: 94%;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+
+/* ============================= */
+/* FIX SLIDER GAMBAR */
+/* ============================= */
+
+.slider {
+    width: 90%;
+    max-width: 1100px;
+    aspect-ratio: 16 / 6;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+}
+
+.slider-track {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: geserSlider 12s infinite;
+}
+
+.slider-track img {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+@keyframes geserSlider {
+    0%, 40% {
+        transform: translateX(0);
+    }
+
+    50%, 90% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ============================= */
+/* FIX TAMPILAN MOBILE */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding-top: 175px;
+        overflow-x: hidden;
+    }
+
+    header {
+        min-height: auto;
+        height: auto;
+        padding: 12px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        justify-content: stretch;
+    }
+
+    header .title {
+        grid-column: 1 / -1;
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    .input-search {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 11px;
+    }
+
+    .input-submit {
+        padding: 11px 15px;
+    }
+
+    header nav {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* Slider khusus HP */
+    .slider {
+        width: 94%;
+        aspect-ratio: 16 / 9;
+        margin: 15px auto;
+        border-radius: 10px;
+    }
+
+    .slider-track img {
+        object-fit: contain;
+        background: #1B1535;
+    }
+
+    /* Kartu produk */
+    .populer {
+        width: 94%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .produk {
+        min-width: 0;
+    }
+
+    .produk button {
+        width: 100%;
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .produk img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    /* Popup harga */
+    dialog {
+        width: 94%;
+        max-width: 430px;
+        max-height: 85dvh;
+        padding: 18px;
+    }
+
+    .popup-header h2 {
+        font-size: 18px;
+    }
+
+    .item-harga {
+        align-items: flex-start;
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .item-harga span:first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .harga {
+        white-space: nowrap;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .sosmed img {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* HP dengan layar sangat kecil */
+@media (max-width: 380px) {
+
+    body {
+        padding-top: 170px;
+    }
+
+    nav ul {
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .produk button {
+        font-size: 12px;
+    }
+
+    .slider {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Menghormati pengaturan minim gerakan */
+@media (prefers-reduced-motion: reduce) {
+    .slider-track {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header id="home">
+    <a href="#home" class="title">TechPahit Store</a>
+
+    <input
+        type="search"
+        id="search"
+        class="input-search"
+        placeholder="CARI SESUATU..."
+        aria-label="Cari produk"
+    >
+
+    <button type="button" class="input-submit" id="searchButton">
+        CARI
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="#home">BERANDA</a></li>
+            <li><a href="#populer">PRODUK</a></li>
+            <li><a href="#tentang">TENTANG</a></li>
+            <li><a href="#kontak">KONTAK</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="slider">
+    <div class="slider-track">
+        <img
+            src="images/TechPahit Store.png"
+            alt="Banner TechPahit Store"
+        >
+        <img
+            src="images/TechPahit Store.png"
+            alt="Banner TechPahit Store 2"
+        >
+    </div>
+</div>
+
+<h1 class="title-p" id="populer">Produk Populer</h1>
+
+<section class="populer" id="daftarProduk"></section>
+
+<section class="tentang" id="tentang">
+    <div class="card">
+        <h2>TENTANG KAMI</h2>
+        <p>
+            <strong>TechPahit Store</strong> adalah website yang menyediakan
+            layanan digital seperti layanan pulsa, voucher game,
+            dan lain-lain.
+        </p>
+        <p>
+            Kami berdiri sejak tahun 2015 dan telah dipercaya
+            oleh berbagai konsumen.
+        </p>
+    </div>
+</section>
+
+<footer id="kontak">
+    <div class="sosmed">
+        <h2>SOSIAL MEDIA</h2>
+
+        <a href="https://www.instagram.com/techpahit/"
+           target="_blank" rel="noopener noreferrer">
+            <img src="./images/ig.png" alt="Instagram">
+        </a>
+
+        <a href="https://www.facebook.com/profile.php?id=61574650597578"
+           target="_blank" rel="noopener noreferrer">
+            <img src="./images/fb.png" alt="Facebook">
+        </a>
+
+        <a href="https://wa.me/6283872078720"
+           target="_blank" rel="noopener noreferrer">
+            <img src="./images/whatsapp (1).png" alt="WhatsApp">
+        </a>
+
+        <a href="https://www.tiktok.com/@dpnslmn"
+           target="_blank" rel="noopener noreferrer">
+            <img src="./images/6f46088ba63f9a2e191fa23d7b089adf (1).jpg"
+                 alt="TikTok">
+        </a>
+    </div>
+</footer>
+
+<div id="copyright">
+    &copy; TechPahit Store
+</div>
+
+<script>
+const nomorWhatsApp = "6283872078720";
+
+const produk = [
+    {
+        nama: "Free Fire",
+        gambar: "./images/ff.png",
+        harga: [
+            ["70 Diamonds", "Rp 10.000"],
+            ["100 Diamonds", "Rp 15.000"],
+            ["140 Diamonds", "Rp 20.000"],
+            ["210 Diamonds", "Rp 30.000"],
+            ["280 Diamonds", "Rp 40.000"],
+            ["355 Diamonds", "Rp 50.000"],
+            ["500 Diamond", "Rp 70.000"],
+            ["720 Diamonds", "Rp 100.000"],
+            ["1000 Diamonds", "Rp 130.000"],
+            ["M. Mingguan", "Rp 30.000"],
+            ["M. Bulanan", "Rp 150.000"]
+        ]
+    },
+    {
+        nama: "Mobile Legends",
+        gambar: "./images/MLBB-2025-tiles-178x178.jpg",
+        harga: [
+            ["28 Diamonds", "Rp 9.000"],
+            ["36 Diamonds", "Rp 12.000"],
+            ["44 Diamonds", "Rp 14.000"],
+            ["59 Diamonds", "Rp 18.000"],
+            ["74 Diamonds", "Rp 22.000"],
+            ["85 Diamond", "Rp 24.000"],
+            ["100 Diamonds", "Rp 30.000"],
+            ["170 Diamonds", "Rp 48.000"],
+            ["1X Weekly Diamonds pas", "Rp 28.000"],
+            ["Starlight", "Rp 122.000"]
+        ]
+    },
+    {
+        nama: "PUBG",
+        gambar: "./images/pubgm.jpg",
+        harga: [
+            ["30 UC", "Rp 10.000"],
+            ["60 UC", "Rp 13.000"],
+            ["325 UC", "Rp 67.000"],
+            ["280 UC", "Rp 40.000"],
+            ["385 UC", "Rp 67.000"]
+        ]
+    },
+    {
+        nama: "FC Mobile",
+        gambar: "./images/images.jpeg",
+        harga: [
+            ["40 FC Points", "Rp 7.000"],
+            ["39 Silver", "Rp 7.000"],
+            ["99 Silver", "Rp 16.000"],
+            ["100 FC Points", "Rp 16.000"],
+            ["520 FC Points", "Rp 77.000"],
+            ["499 Silver", "Rp 77.000"],
+            ["1070 FC Points", "Rp 154.000"],
+            ["999 Silver", "Rp 154.000"],
+            ["2200 FC Points", "Rp 320.000"],
+            ["5750 FC Points", "Rp 770.000"]
+        ]
+    },
+    {
+        nama: "Genshin Impact",
+        gambar: "./images/GenshinImpact.jpg",
+        harga: [
+            ["60 Crystals", "Rp 12.000"],
+            ["300+30 Crystals", "Rp 60.000"],
+            ["Blessing Welkin Moon", "Rp 60.000"],
+            ["980+110 Crystals", "Rp 179.000"],
+            ["Blessing Welkin Moon x2", "Rp 120.000"],
+            ["1280+140 Crystals", "Rp 238.000"],
+            ["Blessing Welkin Moon x3", "Rp 179.000"],
+            ["1980+260 Crystals", "Rp 387.000"],
+            ["Blessing Welkin Moon x4", "Rp 237.000"],
+            ["3280+600 Crystals", "Rp 593.000"]
+        ]
+    },
+    {
+        nama: "BLOOD STRIKE",
+        gambar: "./images/images (1) (1).jpeg",
+        harga: [
+            ["100 Golds", "Rp 14.000"],
+            ["300 Golds", "Rp 36.000"],
+            ["500 Golds", "Rp 58.000"],
+            ["1000 Golds", "Rp 118.000"],
+            ["2000 Golds", "Rp 237.000"],
+            ["5000 Golds", "Rp 590.000"],
+            ["SP ELIT", "Rp 46.000"],
+            ["SP PREMIUM", "Rp 105.000"]
+        ]
+    },
+    {
+        nama: "Valorant",
+        gambar: "./images/valorant.jpg",
+        harga: [
+            ["475 Points", "Rp 54.000"],
+            ["1000 Points", "Rp 106.000"],
+            ["2050 Points", "Rp 212.000"],
+            ["3650 Points", "Rp 365.000"],
+            ["5350 Points", "Rp 525.000"],
+            ["11000 Points", "Rp 1029.000"]
+        ]
+    },
+    {
+        nama: "Pulsa HP",
+        gambar: "./images/images (1).png",
+        harga: [
+            ["Pulsa 5.000", "Rp 7.000"],
+            ["Pulsa 10.000", "Rp 12.000"],
+            ["Pulsa 15.000", "Rp 17.000"],
+            ["Pulsa 20.000", "Rp 22.000"],
+            ["Pulsa 25.000", "Rp 27.000"],
+            ["Pulsa 30.000", "Rp 32.000"],
+            ["Pulsa 35.000", "Rp 37.000"],
+            ["Pulsa 40.000", "Rp 42.000"],
+            ["Pulsa 50.000", "Rp 52.000"],
+            ["Pulsa 100.000", "Rp 102.000"]
+        ]
+    },
+    {
+        nama: "Token Listrik",
+        gambar: "./images/TOKEN_LISTRIK2 (1).jpg",
+        harga: [
+            ["Token 10.000", "Rp 12.500"],
+            ["Token 15.000", "Rp 17.500"],
+            ["Token 20.000", "Rp 22.500"],
+            ["Token 25.000", "Rp 27.500"],
+            ["Token 30.000", "Rp 32.500"],
+            ["Token 35.000", "Rp 32.500"],
+            ["Token 40.000", "Rp 42.500"],
+            ["Token 50.000", "Rp 52.500"]
+        ]
+    }
+];
+
+const daftarProduk = document.getElementById("daftarProduk");
+
+function buatProduk() {
+    const fragment = document.createDocumentFragment();
+
+    produk.forEach((item, index) => {
+        const kartu = document.createElement("div");
+        kartu.className = "produk";
+        kartu.dataset.nama = item.nama.toLowerCase();
+
+        const tombol = document.createElement("button");
+        tombol.type = "button";
+        tombol.setAttribute("aria-label", "Lihat harga " + item.nama);
+
+        const gambar = document.createElement("img");
+        gambar.src = item.gambar;
+        gambar.alt = item.nama;
+        gambar.loading = "lazy";
+
+        const nama = document.createElement("span");
+        nama.textContent = item.nama;
+
+        tombol.append(gambar, nama);
+        tombol.addEventListener("click", () => bukaPopup(index));
+
+        kartu.appendChild(tombol);
+        fragment.appendChild(kartu);
+    });
+
+    daftarProduk.appendChild(fragment);
+}
+
+function bukaPopup(index) {
+    const item = produk[index];
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "popup-dialog";
+
+    const header = document.createElement("div");
+    header.className = "popup-header";
+
+    const judul = document.createElement("h2");
+    judul.textContent = "HARGA " + item.nama.toUpperCase();
+
+    const tombolTutup = document.createElement("button");
+    tombolTutup.className = "close";
+    tombolTutup.type = "button";
+    tombolTutup.textContent = "×";
+    tombolTutup.setAttribute("aria-label", "Tutup popup");
+
+    tombolTutup.addEventListener("click", () => dialog.close());
+
+    header.append(judul, tombolTutup);
+
+    const daftar = document.createElement("div");
+    daftar.className = "daftar-harga";
+
+    item.harga.forEach(([nama, harga]) => {
+        const baris = document.createElement("div");
+        baris.className = "item-harga";
+
+        const namaItem = document.createElement("span");
+        namaItem.textContent = nama;
+
+        const hargaItem = document.createElement("span");
+        hargaItem.className = "harga";
+        hargaItem.textContent = harga;
+
+        baris.append(namaItem, hargaItem);
+        daftar.appendChild(baris);
+    });
+
+    const pesan = document.createElement("a");
+    pesan.className = "pesan";
+    pesan.href = "https://wa.me/" + nomorWhatsApp +
+        "?text=" + encodeURIComponent("Halo, saya ingin pesan " + item.nama);
+    pesan.target = "_blank";
+    pesan.rel = "noopener noreferrer";
+
+    const gambarWA = document.createElement("img");
+    gambarWA.src = "./images/whatsapp (1).png";
+    gambarWA.alt = "";
+
+    const teksPesan = document.createElement("span");
+    teksPesan.textContent = "Pesan Sekarang";
+
+    pesan.append(gambarWA, teksPesan);
+
+    dialog.append(header, daftar, pesan);
+    document.body.appendChild(dialog);
+
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+    }, { once: true });
+
+    dialog.showModal();
+}
+
+function cariProduk() {
+    const kata = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    document.querySelectorAll(".produk").forEach(kartu => {
+        const cocok = kartu.dataset.nama.includes(kata);
+        kartu.style.display = cocok ? "" : "none";
+    });
+}
+
+document.getElementById("searchButton")
+    .addEventListener("click", cariProduk);
+
+document.getElementById("search")
+    .addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            cariProduk();
+        }
+    });
+
+buatProduk();
+</script>
+
+</body>
+</html>
